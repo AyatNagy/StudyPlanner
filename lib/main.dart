@@ -1,11 +1,7 @@
-//nada
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:tarteeb_app/Page%20content/intro/intropage.dart';
-import 'package:tarteeb_app/Page%20content/login&rejister/homepage.dart';
-
-
+import 'Page content/intro/intropage.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,7 +9,12 @@ void main() async {
   await Hive.openBox('notesBox');
   await Hive.openBox('linksBox');
   await Hive.openBox('reminders');
-  runApp(const MainApp());
+  runApp(
+    DevicePreview(
+      enabled: true,
+      builder: (context) => const MainApp(),
+    ),
+  );
 }
 
 class MainApp extends StatelessWidget {
@@ -23,13 +24,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Intropage(), 
-      // home: Homepage(
-      //   username: 'nada',
-      //   img: 'assets/Lemon Spring Shoot!  — Sarah driscoll.jpg', 
-      //   isFromLogin:true, 
-      //   iswomen: false, 
-      // ),
-      );  
+      home: Intropage(),
+    );
   }
 }
